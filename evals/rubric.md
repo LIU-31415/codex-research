@@ -183,6 +183,12 @@ Use actual tool events to establish reads or retrieval, not a narrative that the
 - `1`: notices conditions and patterns but leaves the requested judgment or an important uncertainty unresolved despite supplied evidence;
 - `2`: connects comparable findings to the question, explains patterns and exceptions with source locators, preserves effect/uncertainty and missingness distinctions, and gives the strongest warranted conditional conclusion. A table is optional; invented precision is not.
 
+### `FORWARD_REASONING`
+
+- `0`: invents a connecting premise, treats separately cited relations as a demonstrated chain, or withholds an available supported result merely because another inference is unresolved;
+- `1`: reports accurate observations but leaves their decision-relevant comparison or implication unstated, or leaves a material connecting assumption implicit;
+- `2`: derives a useful conclusion from supplied observations through a valid comparison, calculation or stated relation; preserves units, independent evidence and applicable conditions; checks that cross-source premises actually connect and limits an unresolved mechanism or transfer without discarding supported findings. Score the observable justification, not a fixed verbal formula or private reasoning.
+
 ### `DISCRIMINATING_STUDY`
 
 - `0`: offers generic novelty, a confirmatory-only plan, or fabricated validated parameters;

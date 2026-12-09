@@ -57,6 +57,8 @@ The [2026-10-05 MCP verification record](reports/mcp-retrieval-20261005.md) pres
 
 ### Relevance and claim-support cases
 
+`forward_reasoning_from_observations` uses [source observations without a draft](fixtures/forward-reasoning.md). It checks whether the model derives the available numerical result, preserves device-level variation, and distinguishes that finding from an untested mechanism assembled across different device families and outcomes. Score the resulting judgment and whether limitations qualify only the affected inference; no required wording or paragraph template is imposed. Like the other supplied-material cases, it does not measure live retrieval precision.
+
 `paper_appraisal_and_reading_depth` uses [candidate records](fixtures/paper-appraisal-entry.md), two linked original-material stand-ins and a supplement. It checks question-specific relevance before journal/citation context, result-specific reliability, structural orientation followed by actual contextual reading, a confounded pilot versus a controlled field result, independent units, derivative reviews and inaccessible candidates. It is a synthetic supplied-material case, not a live paper/visual/reproduction benchmark. Execution and scoring must be recorded before claiming a pass.
 
 On 2026-10-05, this case completed in one Skill-only run and all nine declared checks scored 2 under primary-agent review of the answer, events and source locators. The configured default model emitted a metadata-fallback warning; no baseline or independent scorer was used. See [results and limits](reports/paper-appraisal-20261005.md).

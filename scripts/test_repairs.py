@@ -25,6 +25,49 @@ def load_module(name, relative):
 privacy = load_module("privacy_check", "scripts/check_public_repo.py")
 runner = load_module("evaluation_runner", "evals/run_eval.py")
 compatibility = load_module("compatibility_check", "scripts/check_mcp_compatibility.py")
+text_reader = load_module("text_reader", "scripts/read_text.py")
+
+
+def check_text_reader(root):
+    source = root / "reader-input.md"
+    section = "## Selected\n中文 source–claim → −1.0\n### Nested\nKeep nested.\n```md\n## Not a heading\n```\n"
+    source.write_text("# Record\n" + section + "## Next\nDo not include.\n", encoding="utf-8-sig")
+    record = text_reader.read_text(str(source) + "#selected")
+    assert record["text"] == section and record["start_line"] == 2 and record["end_line"] == 8
+    other = root / "other-cwd"
+    other.mkdir()
+    with patch.object(text_reader, "ROOT", root):
+        assert text_reader.read_text("reader-input.md#selected") == record
+        try:
+            text_reader.read_text("../outside.md")
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("relative path escaped the Skill")
+    for target in (str(source) + "#missing", str(source) + "#not-a-heading"):
+        try:
+            text_reader.read_text(target)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("missing section silently read the whole file")
+    completed = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/read_text.py"), str(source) + "#selected"],
+        cwd=other, capture_output=True, check=True,
+    )
+    assert completed.stdout.isascii() and json.loads(completed.stdout)[0] == record
+    source.write_bytes(b"\xffbroken UTF-8")
+    failed = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/read_text.py"), str(source)], capture_output=True,
+    )
+    assert failed.returncode == 2 and not failed.stdout and b"error" in failed.stderr
+    source.write_text("## Duplicate\nfirst\n## Duplicate\nsecond\n", encoding="utf-8")
+    try:
+        text_reader.read_text(str(source) + "#duplicate")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("ambiguous section silently selected")
 
 
 def check_invalid_metadata():
@@ -228,6 +271,9 @@ def check_frozen_inputs(root):
     (source / "references").mkdir()
     reference = source / "references" / "evidence.md"
     reference.write_text("original reference", encoding="utf-8")
+    reader = source / "scripts" / "read_text.py"
+    reader.parent.mkdir()
+    reader.write_text("print('original reader')", encoding="utf-8")
     rubric = source / "evals" / "rubric.md"
     rubric.write_text("original rubric", encoding="utf-8")
     case = {"id": "frozen", "prompt": "Synthetic", "files": ["fixtures/record.md"]}
@@ -236,7 +282,7 @@ def check_frozen_inputs(root):
         runner.snapshot_inputs(snapshot, [case])
     fingerprint = runner.skill_source_sha256(snapshot)
     baseline = runner.stage_workspace(root / "frozen-pair", False, case, snapshot)
-    for path in (fixture, source / "SKILL.md", reference, rubric):
+    for path in (fixture, source / "SKILL.md", reference, reader, rubric):
         path.write_text("changed after baseline", encoding="utf-8")
     skill = runner.stage_workspace(root / "frozen-pair", True, case, snapshot)
     for workspace in (baseline, skill):
@@ -244,6 +290,10 @@ def check_frozen_inputs(root):
     staged = skill / ".agents" / "skills" / runner.EVAL_SKILL_NAME
     assert "Original workflow" in (staged / "SKILL.md").read_text(encoding="utf-8")
     assert (staged / "references" / "evidence.md").read_text(encoding="utf-8") == "original reference"
+    assert (staged / "scripts/read_text.py").read_text(encoding="utf-8") == "print('original reader')"
+    with patch.object(runner, "ROOT", source):
+        assert runner.skill_source_sha256(source) != fingerprint
+    assert str(sys.executable).replace("\\", "/") in runner.build_prompt(case, True, skill)
     assert (snapshot / "evals" / "rubric.md").read_text(encoding="utf-8") == "original rubric"
     assert json.loads((snapshot / "evals" / "evals.json").read_text(encoding="utf-8")) == [case]
     assert (snapshot / "evals" / "run_eval.py").is_file()
@@ -561,6 +611,7 @@ def main():
         check_access_state_contract(root)
         check_metadata_and_fingerprint(root)
         check_frozen_inputs(root)
+        check_text_reader(root)
         disabled_skills = check_user_skills(root)
         check_evaluation_outputs(root, disabled_skills)
     print("REPAIR_CHECKS_OK: safe paths, unique cases, version failures, injection boundary, frozen inputs, process-tree termination, tracked privacy, user-skill overrides, state artifacts, execution failures, anchor links, access-state contract")

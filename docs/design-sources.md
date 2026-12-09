@@ -26,6 +26,17 @@ The study-design prompts are also a local integration of the existing hypothesis
 
 The entrypoint remains brief and routes to conditional detail, consistent with [OpenAI's Skill guidance](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra). No external source needs to be fetched each time the Skill runs.
 
+## Research evidence reviewed 2026-12-09
+
+| Primary source | Applied to codex-research | Evidence boundary |
+|---|---|---|
+| [SkillsBench, §§4.2.2 and 5.1](https://arxiv.org/abs/2602.12670) | Keep the entrypoint focused and place specialized evidence checks in the existing references. | The documentation comparison is across evaluated agent tasks. It gives no optimal length or effect size for literature research. |
+| [Chain-of-Verification, §§4–5](https://aclanthology.org/2024.findings-acl.212/) and [Huang et al., ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html) | Rephrase a decisive draft premise as an open question and answer it from original material or a calculation before reconciling the claim. | Factored verification helped on the tested factual tasks. Reasoning experiments without external feedback found limited or adverse effects. The local adaptation uses evidence and applies only when a premise could change the judgment. |
+| [Diagnosing the limits of large language models for structured scientific evidence extraction, §§5.1 and 5.4](https://link.springer.com/article/10.1007/s00799-026-00449-9) | Tie each result to its original comparison and evaluation role. Verify inclusion, independence and denominator when deriving a result across studies. | Document-level extraction improved several complex intermediate tasks. Final aggregates remained difficult, with results varying by task and model. The Skill leaves reading organization to the task. |
+| [DeepResearch Bench II, §3.1.2](https://arxiv.org/html/2601.08536v2#S3.SS1.SSS2) | Verify that the answer addresses each decisive user question separately from checking the support for claims that appear in the answer. | The rubric dimensions diagnose report quality. They do not measure the effect of this instruction or imply a fixed reporting template. |
+
+In a local comparison with the same GPT-6.2 Sol settings and fixed evidence, both versions correctly distinguished held-out evaluation from the regional results based on a full-data fit. Both also selected the same 18 eligible devices and obtained a weighted change of −1/3 in a synthetic aggregation case. Key judgments were equivalent. This comparison covered supplied-material synthesis. [Barkjohn et al., §§5.2–5.3](https://doi.org/10.5194/amt-11-4617-2021)
+
 ## Validation boundary
 
 Repository validation checks metadata, links, fixtures, and local regressions. Synthetic behavior exercises can show particular decisions on supplied records; they do not establish improved real-world recall, scientific correctness across fields, or comparative superiority. See [evaluation guidance](../evals/README.md) for actual execution status.

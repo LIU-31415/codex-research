@@ -1,6 +1,6 @@
 # codex-research
 
-**Current version: `v0.2.4`**
+**Current version: `v0.2.5`**
 
 `codex-research` is an interactive literature-research Skill for Codex. It helps users understand research directions, progress, and candidate gaps while handling the detailed literature work. Within agreed scope, it analyzes questions, checks evidence, derives useful follow-ups, investigates them, and revises the synthesis.
 
@@ -40,7 +40,7 @@ The [design-source comparison](docs/design-sources.md) records which public rese
 
 This repository contains a standalone Codex Skill. It is not an MCP server.
 
-The [v0.2.4 release](https://github.com/LIU-31415/codex-research/releases/tag/v0.2.4) includes `codex-research-v0.2.4.zip`, a runtime package containing `SKILL.md`, `references/`, `LICENSE`, and `VERSION` inside a `codex-research/` folder. Use that asset for installation. GitHub's separate source archives contain the full repository, including evaluation and maintenance files.
+The [v0.2.4 release](https://github.com/LIU-31415/codex-research/releases/tag/v0.2.4) includes `codex-research-v0.2.4.zip`, a runtime package containing `SKILL.md`, `references/`, `LICENSE`, and `VERSION` inside a `codex-research/` folder. For v0.2.5, install the runtime files from the repository source. GitHub's source archives also contain evaluation and maintenance files.
 
 ### Install with Codex
 
@@ -49,13 +49,14 @@ Give the repository URL to Codex and ask it to install the `codex-research` Skil
 When handling that request, Codex should:
 
 1. Confirm that the repository contains a root `SKILL.md` whose declared name is `codex-research`.
-2. Download the runtime ZIP from the release above, or use the built-in Skill Installer or current supported installation workflow to obtain the repository source.
+2. Obtain the source for the requested version, or use its matching runtime ZIP if one is available.
 3. Install the runtime files to the user-level Skill directory by default:
 
    ```text
    $HOME/.agents/skills/codex-research/
    ├─ SKILL.md
-   └─ references/
+   ├─ references/
+   └─ scripts/read_text.py
    ```
 
    When using the ZIP, place its extracted `codex-research/` folder at the destination above, without nesting another `codex-research/` folder inside it. Keep the bundled `LICENSE` and `VERSION` with the runtime files.
@@ -67,7 +68,7 @@ When handling that request, Codex should:
    ```
 
 5. Inspect an existing destination before changing it. If files differ, explain the difference and ask before replacing user-modified content.
-6. Install only the runtime Skill files. Do not copy Git metadata, evaluation runs, local environments, credentials, research state, or unrelated files.
+6. Install only the runtime Skill files, including `scripts/read_text.py` for source installations that contain it. The reader uses Python 3 standard-library modules; a direct file reader remains available when Python is absent. Do not copy Git metadata, evaluation runs, local environments, credentials, research state, or unrelated files.
 7. Verify that every reference named by `SKILL.md` exists in the installed copy.
 8. Report the installation location and verification result. Codex normally detects installed Skills automatically; restart Codex only if the Skill does not appear.
 
@@ -145,7 +146,9 @@ Build the runtime ZIP from the release tag with Git's explicit file selection, r
 git archive --format=zip --prefix=codex-research/ --output=codex-research-v0.2.4.zip v0.2.4 SKILL.md references LICENSE VERSION
 ```
 
-Verify the archive contents and attach it to the matching GitHub release. Do not commit generated ZIP files or include `evals/`, `scripts/`, local state, or environments in the runtime package.
+For future tags containing the local text reader, also include `scripts/read_text.py` in the explicit archive file list. Keep historical release archives unchanged.
+
+Verify the archive contents and attach it to the matching GitHub release. Do not commit generated ZIP files or include `evals/`, other maintenance scripts, local state, or environments in the runtime package.
 
 ## License
 

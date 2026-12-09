@@ -144,6 +144,9 @@ def skill_source_sha256(source_root: Optional[Path] = None) -> str:
         (path for path in (source_root / "references").rglob("*") if path.is_file()),
         key=lambda path: path.relative_to(source_root).as_posix(),
     )
+    reader = source_root / "scripts" / "read_text.py"
+    if reader.is_file():
+        paths.append(reader)
     for path in paths:
         relative = path.relative_to(source_root).as_posix().encode("utf-8")
         digest.update(relative + b"\0")
@@ -157,6 +160,10 @@ def snapshot_inputs(destination: Path, cases: Sequence[Dict[str, Any]]) -> None:
     destination.mkdir(parents=True)
     shutil.copy2(ROOT / "SKILL.md", destination / "SKILL.md")
     shutil.copytree(ROOT / "references", destination / "references")
+    reader = ROOT / "scripts" / "read_text.py"
+    if reader.is_file():
+        (destination / "scripts").mkdir()
+        shutil.copy2(reader, destination / "scripts" / reader.name)
     json_write(destination / "evals" / "evals.json", cases)
     shutil.copy2(EVALS_DIR / "rubric.md", destination / "evals" / "rubric.md")
     shutil.copy2(Path(__file__), destination / "evals" / "run_eval.py")
@@ -235,6 +242,10 @@ def stage_workspace(
             skill_dir / "references",
             dirs_exist_ok=True,
         )
+        reader = source_root / "scripts" / "read_text.py"
+        if reader.is_file():
+            (skill_dir / "scripts").mkdir()
+            shutil.copy2(reader, skill_dir / "scripts" / reader.name)
 
     return workspace
 
@@ -261,6 +272,13 @@ def build_prompt(
         )
         if workspace is not None:
             parts.append("Read the staged Skill at: " + (workspace / ".agents" / "skills" / EVAL_SKILL_NAME / "SKILL.md").as_posix())
+            reader = workspace / ".agents" / "skills" / EVAL_SKILL_NAME / "scripts" / "read_text.py"
+            if reader.is_file():
+                parts.append(
+                    "Local text reader available with the existing interpreter: "
+                    + Path(sys.executable).as_posix() + " " + reader.as_posix()
+                    + " . It accepts absolute files or Skill-relative file#heading-anchor arguments."
+                )
     else:
         parts.append("Run this evaluation without loading or using any Skill.")
     parts.append(case["prompt"])

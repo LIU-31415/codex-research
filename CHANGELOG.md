@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## v0.2.5 — 2026-12-09
+
+- Organized the Skill around the research question, evidence appraisal, follow-up and delivery. Grouped reference guidance by purpose.
+- Clarified how to verify decisive original evidence, weigh study reliability and independent corroboration, and connect comparable results to conclusions.
+- Made feasible checks precede reporting of consequential gaps and checked answer coverage separately from citation support. See the [research rationale](docs/design-sources.md#research-evidence-reviewed-2026-12-09).
+- Added an optional local UTF-8 reader and a reusable evidence-reasoning case, with regression checks.
+
 - Added action-scoped academic-writing guidance informed by the current RSC author guide and selected passages from 2025–2026 papers: develop supported judgments, explain abstract relationships, control information density, and match genuine gaps to solutions without defensive boilerplate or fixed paragraph templates. Routed it from the entrypoint and report-writing guidance. This document update did not run behavioral tests.
 
 - Added practical academic-MCP retrieval guidance: distinguish provider failure from zero matches, adapt source syntax and filters, expand complementary query branches and citation directions, account for capped results, and verify original-text identity before synthesis. Connector runtime verification is recorded separately from Skill behavior evaluation.
