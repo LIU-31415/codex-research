@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## v0.2.7 — 2026-12-10
+
+- Query publication notices using one paper identity per query so that each cited paper can be checked independently. Retry with the title or another authoritative record when an identifier search fails to find the paper.
+
 ## v0.2.6 — 2026-12-10
 
 - Check decisive results, comparison conditions and publication notices during the same source-reading pass. Use corrected results and carry forward verified locators.
