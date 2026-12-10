@@ -2,7 +2,7 @@
 
 ## Obtain readable original material
 
-Use the supplied original, publisher body, or an authorized repository copy. Check work and version under the [identity gate](evidence-reasoning.md#preserve-evidence-boundaries). Inspect the return for actual body sections, figures and supplements. A reader may return metadata, an abstract, a summary, an error, or truncated text. Use another lawful representation when it can supply the missing content.
+Use the supplied original, publisher body, or an authorized repository copy. Check work and version under the [identity gate](evidence-reasoning.md#preserve-evidence-boundaries). Use publisher HTML when it exposes the decisive passage and its context. Switch to a PDF, supplement, or another lawful copy when the current view omits a needed result, obscures a figure or table, or returns an empty or truncated section. Carry forward the locators and checks already established.
 
 ## Choose reading depth
 
@@ -14,7 +14,7 @@ Use the supplied original, publisher body, or an authorized repository copy. Che
 
 ## Map the original before locating evidence
 
-For a plausible key study or an appraisal, scan the actual headings, captions, supplement links and study overview. Note where the controlling methods, competing explanations and boundary results sit. In a multi-study paper, keep the section, figure and experiment pairing. Supplied excerpts support only the structure visible in them.
+For a specific claim with a known locator, go straight to the result and the methods or controls that give it meaning. Check [publication notices](evidence-reasoning.md#publication-status) as part of reading a key paper. For a whole-paper appraisal or when the evidence location is unclear, scan the headings, captions and supplement links for the relevant methods, results and limits. In a multi-study paper, keep the section, figure and experiment pairing. Supplied excerpts support only the structure visible in them.
 
 ## Locate evidence and test the pairing
 

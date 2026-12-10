@@ -1,6 +1,6 @@
 # codex-research
 
-**Current version: `v0.2.5`**
+**Current version: `v0.2.6`**
 
 `codex-research` is an interactive literature-research Skill for Codex. It helps users understand research directions, progress, and candidate gaps while handling the detailed literature work. Within agreed scope, it analyzes questions, checks evidence, derives useful follow-ups, investigates them, and revises the synthesis.
 
@@ -40,7 +40,7 @@ The [design-source comparison](docs/design-sources.md) records which public rese
 
 This repository contains a standalone Codex Skill. It is not an MCP server.
 
-The [v0.2.4 release](https://github.com/LIU-31415/codex-research/releases/tag/v0.2.4) includes `codex-research-v0.2.4.zip`, a runtime package containing `SKILL.md`, `references/`, `LICENSE`, and `VERSION` inside a `codex-research/` folder. For v0.2.5, install the runtime files from the repository source. GitHub's source archives also contain evaluation and maintenance files.
+The [v0.2.4 release](https://github.com/LIU-31415/codex-research/releases/tag/v0.2.4) includes `codex-research-v0.2.4.zip`, a runtime package containing `SKILL.md`, `references/`, `LICENSE`, and `VERSION` inside a `codex-research/` folder. For the current version, install the runtime files from the repository source. GitHub's source archives also contain evaluation and maintenance files.
 
 ### Install with Codex
 

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v0.2.6 — 2026-12-10
+
+- Check decisive results, comparison conditions and publication notices during the same source-reading pass. Use corrected results and carry forward verified locators.
+- Switch formats or pursue additional sources when the missing material could change the conclusion or its scope.
+
 ## v0.2.5 — 2026-12-09
 
 - Organized the Skill around the research question, evidence appraisal, follow-up and delivery. Grouped reference guidance by purpose.

@@ -29,7 +29,7 @@ Match title, authors, identifier when available, document type and version relat
 
 ### Publication status
 
-Before using a paper for a consequential conclusion, inspect the publisher or responsible repository record and relevant notices. Keep the source, date and affected claim. Use corrected results. Exclude retracted or withdrawn findings from affirmative support. When an expression of concern affects the claim, identify the uncertainty and seek independent evidence. A supplied-material restriction leaves external status unchecked if the record is absent.
+For a paper central to a conclusion, check the publisher record and linked notices while locating the result. A repository copy can supply the body, and an authoritative record can establish the publication status. If a publisher or repository record has already established the status, reuse it. If the only material is a standalone copy such as a repository PDF, or the record does not show where to check notices, search the DOI or exact title for corrections, retractions, or expressions of concern before citing the result. Check which figure, number or claim it changes and carry the correction into the conclusion. Keep the source, date and affected claim. Exclude retracted or withdrawn findings from affirmative support. When an expression of concern affects the claim, identify the uncertainty and seek independent evidence. A supplied-material restriction leaves external status unchecked if the record is absent.
 
 When a notice raises a material integrity concern, identify the affected result and attribute the reason to the notice. Describe fabrication as established only when an authoritative finding establishes it.
 
