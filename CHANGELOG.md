@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v0.2.8 — 2026-12-10
+
+- Shortened the default workflow around decisive evidence, what the evidence can support, and gaps that can change the conclusion. Prefer the faster route when the evidential support is comparable.
+- Check decisive controls and applicability limits in sources already found before expanding the search. Keep publication notices and direct support in the core workflow, with specialized guidance available on demand.
+
 ## v0.2.7 — 2026-12-10
 
 - Query publication notices using one paper identity per query so that each cited paper can be checked independently. Retry with the title or another authoritative record when an identifier search fails to find the paper.

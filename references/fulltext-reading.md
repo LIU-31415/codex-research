@@ -4,6 +4,8 @@
 
 Use the supplied original, publisher body, or an authorized repository copy. Check work and version under the [identity gate](evidence-reasoning.md#preserve-evidence-boundaries). Use publisher HTML when it exposes the decisive passage and its context. Switch to a PDF, supplement, or another lawful copy when the current view omits a needed result, obscures a figure or table, or returns an empty or truncated section. Carry forward the locators and checks already established.
 
+For local Markdown, read the source directly. If shell encoding obscures the text or a heading is needed, the optional [UTF-8 reader](../scripts/read_text.py) accepts a Skill-relative or absolute path and an optional `#heading-anchor`. It returns JSON.
+
 ## Choose reading depth
 
 | Task | Read enough to establish |
