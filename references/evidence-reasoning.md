@@ -29,7 +29,9 @@ Match title, authors, identifier when available, document type and version relat
 
 ### Publication status
 
-For a paper central to a conclusion, check the publisher record and linked notices while locating the result. A repository copy can supply the body, and an authoritative record can establish the publication status. If a publisher or repository record has already established the status, reuse it. If the only material is a standalone copy such as a repository PDF, or the record does not show where to check notices, search the DOI or exact title for a correction, retraction, or expression of concern before citing the result. Keep one paper identifier per query and batch separate queries if the tool supports it. If a query returns nothing about that paper, try its other identifier or consult a publication record that explicitly shows related notices. Check which figure, number or claim it changes and carry the correction into the conclusion. Keep the source, date and affected claim. Exclude retracted or withdrawn findings from affirmative support. When an expression of concern affects the claim, identify the uncertainty and seek independent evidence. A supplied-material restriction leaves external status unchecked if the record is absent.
+Check the publication record and linked notices for papers central to the conclusion. Reuse an authoritative status check already completed. For a standalone copy or an unclear publication record, search the DOI or exact title. Use one paper identifier per query and batch separate queries when supported. If a query fails to locate the paper, try its other identifier or a record with linked notices.
+
+When a notice appears, read the passage that explains which result, figure, or table it changes. Switch sources if you have only a listing or the text leaves a material question open. Once the wording resolves the affected claim, apply the correction and retain the notice locator and original locators for the rest of the reasoning. Record the source, date, and affected claim. Exclude retracted or withdrawn findings from affirmative support. When an expression of concern affects the claim, identify the uncertainty and seek independent evidence. A supplied-material restriction leaves external status unchecked if the record is absent.
 
 When a notice raises a material integrity concern, identify the affected result and attribute the reason to the notice. Describe fabrication as established only when an authoritative finding establishes it.
 
@@ -61,7 +63,7 @@ Match appraisal to the claim. A theory depends on definitions, assumptions and p
 
 ### Fact checking
 
-Trace decision-relevant numbers and methods to the original. Verify the relevant object, outcome, value, unit, comparator, condition and version. For time-dependent facts, keep the effective or checked date. When claims or values disagree within a paper, check time point, statistic, normalization, units, rounding, version and the rendered source if extraction is suspect. Preserve both locators for material differences, and keep the discrepancy visible if the values remain incompatible.
+Trace decision-relevant numbers and methods to the original. Match each number to the analysis that produced it, including the sample, denominator, units, comparison and time window. When the study gives nested samples or several specifications, verify the result against its exact row or column and the corresponding methods or notes. Distinguish counts of participants from counts of observations. For time-dependent facts, keep the effective or checked date. When claims or values disagree within a paper, check time point, statistic, normalization, units, rounding, version and the rendered source if extraction is suspect. Preserve both locators for material differences, and keep the discrepancy visible if the values remain incompatible.
 
 #### Experimental transfer
 

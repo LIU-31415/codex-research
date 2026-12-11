@@ -1,6 +1,6 @@
 # codex-research
 
-**Current version: `v0.2.8`**
+**Current version: `v0.2.9`**
 
 `codex-research` is an interactive literature-research Skill for Codex. It helps users understand research directions, progress, and candidate gaps while handling the detailed literature work. Within agreed scope, it analyzes questions, checks evidence, derives useful follow-ups, investigates them, and revises the synthesis.
 

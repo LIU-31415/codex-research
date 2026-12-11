@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## v0.2.9 — 2026-12-12
+
+- Verify consequential numbers against the exact analysis sample, denominator, time window, or table column that produced them.
+- Apply the relevant text of a publication notice once located and reuse verified locators. Switch sources to resolve a remaining material gap.
+
 ## v0.2.8 — 2026-12-10
 
 - Shortened the default workflow around decisive evidence, what the evidence can support, and gaps that can change the conclusion. Prefer the faster route when the evidential support is comparable.
